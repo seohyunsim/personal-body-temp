@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme {
+  --color-black: #000000;
+  --color-white: #FFFFFF;
+
+  --color-gray-1: #1F1F1F;
+  --color-gray-2: #3A3A3A;
+  --color-gray-3: #6B6B6B;
+  --color-gray-4: #B7B7B7;
+  --color-gray-5: #F7F7F7;
+
+  --color-navy-1: #141640;
+  --color-navy-2: #2A2F6B;
+  --color-navy-3: rgba(42, 47, 107, 0.08);
+
+  --color-yellow-1: #FEE500;
+  --color-yellow-2: #FFF3A1;
+  --color-yellow-3: rgba(254, 229, 0, 0.2);
+
+  --color-primary: var(--color-navy-1);
+  --color-primary-dark: var(--color-navy-2);
+  --color-background-light: var(--color-gray-5);
+  --color-background-dark: var(--color-gray-1);
+  --color-card-light: var(--color-white);
+  --color-card-dark: var(--color-gray-2);
+  --color-text-main-light: var(--color-black);
+  --color-text-main-dark: var(--color-white);
+  --color-text-sub-light: var(--color-gray-3);
+  --color-text-sub-dark: var(--color-gray-4);
+  --color-accent-yellow: var(--color-yellow-1);
+
+  --font-pretendard: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  
+  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.05);
+  --radius-default: 1.25rem;
+}
+
+@layer base {
+  body {
+    @apply font-pretendard bg-background-light dark:bg-background-dark text-text-main-light dark:text-text-main-dark transition-colors duration-200;
+    min-height: 100dvh;
+  }
+
+  input[type='number']::-webkit-outer-spin-button,
+  input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type='number'] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-yellow-1);
+    outline-offset: 2px;
+  }
+
+  input:focus-visible {
+    outline: none;
+  }
+}
+
+@media (min-width: 768px) {
+  body {
+    min-height: 1024px;
+  }
+}
+
+@layer utilities {
+  .ui-title {
+    @apply text-[28px] md:text-[32px] font-bold leading-tight text-text-main-light dark:text-text-main-dark;
+  }
+
+  .ui-subtitle {
+    @apply text-[16px] md:text-[16px] text-text-sub-light dark:text-text-sub-dark leading-relaxed;
+    font-size: 16px !important;
+  }
+
+  .ui-label {
+    @apply text-[16px] font-medium text-text-sub-light dark:text-text-sub-dark;
+  }
+
+  .ui-helper {
+    @apply text-[16px] text-text-sub-light dark:text-text-sub-dark;
+  }
+
+  .ui-card {
+    @apply bg-white dark:bg-gray-2 rounded-[28px] border border-gray-4 dark:border-gray-2 shadow-[0_10px_28px_rgba(0,0,0,0.06)];
+  }
+
+  .ui-card-soft {
+    @apply bg-gray-5 dark:bg-gray-2 rounded-[24px] border border-gray-4 dark:border-gray-2;
+  }
+
+  .ui-chip-warning {
+    @apply bg-yellow-3 text-yellow-1;
+  }
+
+  .ui-chip-success {
+    @apply bg-navy-3 text-primary;
+  }
+}
+
+:root {
+  --background: var(--color-gray-5);
+  --foreground: var(--color-black);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: var(--color-gray-1);
+    --foreground: var(--color-white);
+  }
+}
